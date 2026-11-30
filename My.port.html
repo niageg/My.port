@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nasiru Ibrahim Abdullahi | Personal Portfolio</title>
+
+<meta name="description" content="Official personal portfolio of Nasiru Ibrahim Abdullahi, Educator, Technology Entrepreneur and Founder of BetterSchool.">
+
+<meta name="theme-color" content="#173c2b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+:root {
+    --primary: #173c2b;
+    --secondary: #245c40;
+    --accent: #c6e5a6;
+    --white: #ffffff;
+    --light: #f0f3eb;
+    --text: #1b2c22;
+    --muted: #68776c;
+    --border: rgba(255,255,255,0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--primary);
+    color: var(--text);
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    outline: none;
+}
+
+/* =====================================
+   2. MAIN SLIDER
+===================================== */
+
+.slider {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    position: relative;
+    touch-action: pan-y;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transform: translateX(0);
+    transition: transform 0.8s cubic-bezier(.77, 0, .18, 1);
+}
+
+.page {
+    width: 33.333333%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =====================================
+   3. NAVIGATION HEADER
+===================================== */
+
+.header {
+    position: absolute;
+    top: 30px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.page-counter {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.75);
+}
+
+.indicators {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,.3);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.indicator.active {
+    width: 25px;
+    background: var(--accent);
+}
+
+/* =====================================
+   4. PAGE ONE - INTRODUCTION
+===================================== */
+
+.page-one {
+    background: var(--primary);
+    color: white;
+}
+
+.page-one::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -180px;
+    top: 10%;
+}
+
+.page-one::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -90px;
+    top: 23%;
+}
+
+.intro-content {
+    position: absolute;
+    top: 23%;
+    left: 9%;
+    max-width: 650px;
+    z-index: 5;
+    animation: fadeUp 1s ease;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 27px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.intro-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(55px, 7.5vw, 95px);
+    font-weight: 600;
+    letter-spacing: -5px;
+    line-height: 1.03;
+}
+
+.intro-content h1 span {
+    color: var(--accent);
+}
+
+.intro-description {
+    margin-top: 25px;
+    max-width: 410px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #c3d0c6;
+}
+
+.profile-image {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: 46%;
+    height: 82%;
+    object-fit: contain;
+    object-position: bottom center;
+    z-index: 3;
+    filter: grayscale(100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.image-caption {
+    position: absolute;
+    left: 9%;
+    bottom: 13%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d4e0d5;
+    font-size: 12px;
+}
+
+.image-caption::before {
+    content: "";
+    width: 35px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.swipe-hint {
+    position: absolute;
+    left: 9%;
+    bottom: 35px;
+    color: rgba(255,255,255,.5);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* =====================================
+   5. PAGE TWO - ABOUT ME
+===================================== */
+
+.page-two {
+    background: var(--light);
+}
+
+.page-two .logo {
+    color: var(--primary);
+}
+
+.page-two .page-counter {
+    color: var(--primary);
+}
+
+.page-two .indicator {
+    background: rgba(23,60,43,.2);
+}
+
+.page-two .indicator.active {
+    background: var(--secondary);
+}
+
+.about-container {
+    position: absolute;
+    top: 17%;
+    left: 8%;
+    right: 8%;
+    bottom: 10%;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-content {
+    max-width: 600px;
+    z-index: 5;
+    animation: fadeUp 1s ease;
+}
+
+.section-label {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.about-content h2 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--primary);
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 27px;
+}
+
+.about-content h2 span {
+    color: var(--secondary);
+}
+
+.about-content p {
+    color: #637067;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-image-box {
+    height: 100%;
+    max-height: 520px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.about-image-box::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 88%;
+    bottom: 0;
+    background: #dce9d7;
+    border-radius: 200px 200px 0 0;
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    position: relative;
+    z-index: 2;
+    filter: grayscale(100%);
+}
+
+.founder-card {
+    position: absolute;
+    bottom: -5px;
+    left: -15px;
+    right: -15px;
+    background: var(--primary);
+    padding: 20px 23px;
+    border-radius: 13px;
+    z-index: 4;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+.founder-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.founder-card span {
+    color: var(--accent);
+    font-size: 11px;
+    display: block;
+    margin-top: 5px;
+}
+
+.founder-symbol {
+    color: var(--accent);
+    font-size: 25px;
+}
+
+/* =====================================
+   6. PAGE THREE - CONTACT
+===================================== */
+
+.page-three {
+    background: var(--primary);
+    color: white;
+}
+
+.page-three::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -150px;
+    bottom: -220px;
+}
+
+.page-three::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -50px;
+    bottom: -120px;
+}
+
+.contact-content {
+    position: absolute;
+    top: 24%;
+    left: 10%;
+    right: 10%;
+    z-index: 5;
+    animation: fadeUp 1s ease;
+}
+
+.contact-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -5px;
+    margin-bottom: 27px;
+}
+
+.contact-content h2 span {
+    color: var(--accent);
+}
+
+.contact-description {
+    color: #c3d0c6;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 460px;
+    margin-bottom: 38px;
+}
+
+.contact-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact-btn {
+    text-decoration: none;
+    padding: 17px 27px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .35s;
+}
+
+.whatsapp-btn {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.email-btn {
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+.contact-btn:hover {
+    transform: translateY(-5px);
+}
+
+.whatsapp-btn:hover {
+    background: white;
+}
+
+.email-btn:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.contact-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 10%;
+    right: 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(255,255,255,.5);
+    z-index: 5;
+}
+
+/* =====================================
+   7. SLIDE CONTROLS
+===================================== */
+
+.controls {
+    position: absolute;
+    right: 5%;
+    bottom: 28px;
+    display: flex;
+    gap: 10px;
+    z-index: 30;
+}
+
+.control-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.4);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.control-btn:hover {
+    background: var(--accent);
+    color: var(--primary);
+    border-color: var(--accent);
+}
+
+/* Page two controls */
+
+body.page-two-active .control-btn {
+    border-color: rgba(23,60,43,.35);
+    color: var(--primary);
+}
+
+body.page-two-active .control-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* =====================================
+   8. ANIMATIONS
+===================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   9. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .intro-content {
+        left: 7%;
+    }
+
+    .profile-image {
+        right: 0;
+        width: 50%;
+    }
+
+    .about-container {
+        gap: 25px;
+    }
+
+    .about-content h2 {
+        font-size: 45px;
+    }
+
+    .about-content p {
+        font-size: 13px;
+    }
+
+}
+
+/* =====================================
+   10. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+        top: 22px;
+        left: 6%;
+        right: 6%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .page-counter {
+        font-size: 10px;
+    }
+
+    .indicator {
+        width: 7px;
+        height: 7px;
+    }
+
+    .indicator.active {
+        width: 20px;
+    }
+
+    /* PAGE ONE */
+
+    .intro-content {
+        top: 17%;
+        left: 7%;
+        right: 5%;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        margin-bottom: 20px;
+    }
+
+    .intro-content h1 {
+        font-size: clamp(48px, 12vw, 68px);
+        letter-spacing: -3px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+        max-width: 290px;
+        line-height: 1.8;
+        margin-top: 17px;
+    }
+
+    .profile-image {
+        width: 87%;
+        height: 51%;
+        right: -4%;
+        bottom: 0;
+    }
+
+    .image-caption {
+        left: 7%;
+        bottom: 11%;
+        font-size: 10px;
+    }
+
+    .swipe-hint {
+        left: 7%;
+        bottom: 25px;
+        font-size: 8px;
+    }
+
+    /* PAGE TWO */
+
+    .about-container {
+        top: 14%;
+        left: 7%;
+        right: 7%;
+        bottom: 9%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .about-content {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .section-label {
+        font-size: 10px;
+        margin-bottom: 13px;
+    }
+
+    .about-content h2 {
+        font-size: clamp(32px, 9vw, 42px);
+        letter-spacing: -2px;
+        margin-bottom: 15px;
+    }
+
+    .about-content p {
+        font-size: 11px;
+        line-height: 1.65;
+        margin-bottom: 9px;
+    }
+
+    .about-image-box {
+        height: 30%;
+        min-height: 115px;
+        max-height: 190px;
+        width: 65%;
+        align-self: center;
+    }
+
+    .founder-card {
+        left: -20px;
+        right: -20px;
+        padding: 11px 13px;
+        border-radius: 9px;
+    }
+
+    .founder-card h3 {
+        font-size: 12px;
+    }
+
+    .founder-card span {
+        font-size: 9px;
+        margin-top: 3px;
+    }
+
+    .founder-symbol {
+        font-size: 19px;
+    }
+
+    /* PAGE THREE */
+
+    .contact-content {
+        top: 25%;
+        left: 7%;
+        right: 7%;
+    }
+
+    .contact-content h2 {
+        font-size: clamp(50px, 14vw, 68px);
+        letter-spacing: -3px;
+        margin-bottom: 22px;
+    }
+
+    .contact-description {
+        font-size: 12px;
+        line-height: 1.8;
+        max-width: 330px;
+        margin-bottom: 28px;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .contact-btn {
+        padding: 15px 22px;
+        font-size: 12px;
+    }
+
+    .contact-footer {
+        left: 7%;
+        right: 7%;
+        bottom: 25px;
+        font-size: 9px;
+        padding-right: 85px;
+    }
+
+    /* CONTROLS */
+
+    .controls {
+        right: 6%;
+        bottom: 20px;
+        gap: 7px;
+    }
+
+    .control-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .intro-content h1 {
+        font-size: 45px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .about-content p {
+        font-size: 10px;
+    }
+
+    .about-image-box {
+        height: 25%;
+        min-height: 100px;
+    }
+
+    .contact-content h2 {
+        font-size: 47px;
+    }
+
+}
+
+/* SHORT SCREEN */
+
+@media (max-height: 650px) and (min-width: 601px) {
+
+    .intro-content {
+        top: 20%;
+    }
+
+    .intro-content h1 {
+        font-size: 55px;
+    }
+
+    .profile-image {
+        height: 75%;
+    }
+
+    .about-container {
+        top: 15%;
+        bottom: 12%;
+    }
+
+    .about-content h2 {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .about-content p {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .about-image-box {
+        max-height: 400px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     MAIN PORTFOLIO SLIDER
+===================================== -->
+
+<main class="slider" id="slider">
+
+<div class="slides" id="slides">
+
+
+<!-- =====================================
+     PAGE 1: INTRODUCTION
+===================================== -->
+
+<section class="page page-one">
+
+    <header class="header">
+
+        <div class="logo">
+            NASIRU<span>.</span>
+        </div>
+
+        <div class="header-right">
+
+            <span class="page-counter">01 / 03</span>
+
+            <div class="indicators">
+
+                <span class="indicator active" data-page="0"></span>
+                <span class="indicator" data-page="1"></span>
+                <span class="indicator" data-page="2"></span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="intro-content">
+
+        <div class="eyebrow">
+            Get to know me
+        </div>
+
+        <h1>
+            Hello,<br>
+            I'm Nasiru<br>
+            <span>Abdullahi.</span>
+        </h1>
+
+        <p class="intro-description">
+            Educator, Technology Entrepreneur and Founder of BetterSchool.
+            Passionate about education, innovation and building solutions
+            that make a difference.
+        </p>
+
+    </div>
+
+
+    <img
+        src="My.png"
+        alt="Nasiru Ibrahim Abdullahi"
+        class="profile-image"
+    >
+
+
+    <div class="image-caption">
+        Educator & Technology Entrepreneur
+    </div>
+
+
+    <div class="swipe-hint">
+        SWIPE OR CLICK NEXT TO EXPLORE →
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PAGE 2: ABOUT ME
+===================================== -->
+
+<section class="page page-two">
+
+    <header class="header">
+
+        <div class="logo">
+            ABOUT<span> ME.</span>
+        </div>
+
+        <div class="header-right">
+
+            <span class="page-counter">02 / 03</span>
+
+            <div class="indicators">
+
+                <span class="indicator" data-page="0"></span>
+                <span class="indicator active" data-page="1"></span>
+                <span class="indicator" data-page="2"></span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="about-container">
+
+
+        <div class="about-content">
+
+            <div class="section-label">
+                A little about myself
+            </div>
+
+            <h2>
+                Building ideas.<br>
+                Creating <span>impact.</span>
+            </h2>
+
+            <p>
+                My name is Nasiru Ibrahim Abdullahi, an educator
+                and technology entrepreneur with a background
+                in Physics Education.
+            </p>
+
+            <p>
+                I am the Founder and CEO of BetterSchool, an
+                educational technology platform focused on
+                simplifying school management and making
+                digital education more accessible.
+            </p>
+
+            <p>
+                My journey combines classroom experience,
+                technology, creativity and entrepreneurship.
+                I am passionate about developing practical
+                solutions that address real challenges in
+                education and create opportunities for
+                the next generation.
+            </p>
+
+            <p>
+                I also lead Niage Graphics and actively explore
+                opportunities in innovation, digital development
+                and community impact.
+            </p>
+
+        </div>
+
+
+        <div class="about-image-box">
+
+            <img
+                src="My.png"
+                alt="Nasiru Ibrahim Abdullahi"
+                class="about-image"
+            >
+
+            <div class="founder-card">
+
+                <div>
+
+                    <h3>Nasiru Ibrahim Abdullahi</h3>
+
+                    <span>
+                        Founder & CEO, BetterSchool
+                    </span>
+
+                </div>
+
+                <div class="founder-symbol">
+                    ✦
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PAGE 3: CONTACT
+===================================== -->
+
+<section class="page page-three">
+
+    <header class="header">
+
+        <div class="logo">
+            LET'S <span>CONNECT.</span>
+        </div>
+
+        <div class="header-right">
+
+            <span class="page-counter">03 / 03</span>
+
+            <div class="indicators">
+
+                <span class="indicator" data-page="0"></span>
+                <span class="indicator" data-page="1"></span>
+                <span class="indicator active" data-page="2"></span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="contact-content">
+
+        <div class="eyebrow">
+            Have an idea? Let's talk.
+        </div>
+
+        <h2>
+            Let's work<br>
+            <span>together.</span>
+        </h2>
+
+        <p class="contact-description">
+            I am always open to meaningful conversations,
+            collaborations, partnerships and opportunities.
+            Feel free to reach out. I'd love to hear from you.
+        </p>
+
+
+        <div class="contact-buttons">
+
+
+            <a
+                href="https://wa.me/2349077071256"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-btn whatsapp-btn"
+            >
+
+                <span>✆</span>
+                Chat on WhatsApp
+
+            </a>
+
+
+            <a
+                href="mailto:niagegetso1@gmail.com?subject=Portfolio%20Enquiry"
+                class="contact-btn email-btn"
+            >
+
+                <span>✉</span>
+                Send an Email
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+    <footer class="contact-footer">
+
+        <span>
+            © 2026 Nasiru Ibrahim Abdullahi
+        </span>
+
+        <span>
+            Designed with purpose.
+        </span>
+
+    </footer>
+
+</section>
+
+
+</div>
+
+
+<!-- =====================================
+     PREVIOUS / NEXT BUTTONS
+===================================== -->
+
+<div class="controls">
+
+    <button
+        class="control-btn"
+        id="prevBtn"
+        aria-label="Previous page"
+        title="Previous page"
+    >
+        &#8592;
+    </button>
+
+
+    <button
+        class="control-btn"
+        id="nextBtn"
+        aria-label="Next page"
+        title="Next page"
+    >
+        &#8594;
+    </button>
+
+</div>
+
+
+</main>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   SLIDER CONFIGURATION
+===================================== */
+
+const slides = document.getElementById("slides");
+
+const slider = document.getElementById("slider");
+
+const pages = document.querySelectorAll(".page");
+
+const indicators = document.querySelectorAll(".indicator");
+
+const counters = document.querySelectorAll(".page-counter");
+
+const prevBtn = document.getElementById("prevBtn");
+
+const nextBtn = document.getElementById("nextBtn");
+
+
+let currentPage = 0;
+
+const totalPages = 3;
+
+
+/* =====================================
+   DISPLAY SELECTED PAGE
+===================================== */
+
+function showPage(index) {
+
+    if (index < 0) {
+        index = totalPages - 1;
+    }
+
+    if (index >= totalPages) {
+        index = 0;
+    }
+
+    currentPage = index;
+
+
+    // Move the slider
+
+    slides.style.transform =
+        `translateX(-${currentPage * 33.333333}%)`;
+
+
+    // Update page indicators
+
+    indicators.forEach((indicator) => {
+
+        const pageIndex = Number(
+            indicator.dataset.page
+        );
+
+        indicator.classList.toggle(
+            "active",
+            pageIndex === currentPage
+        );
+
+    });
+
+
+    // Update page counters
+
+    counters.forEach((counter) => {
+
+        counter.textContent =
+            `0${currentPage + 1} / 03`;
+
+    });
+
+
+    // Update navigation colour
+
+    document.body.classList.toggle(
+        "page-two-active",
+        currentPage === 1
+    );
+
+
+    // Accessibility
+
+    pages.forEach((page, index) => {
+
+        page.setAttribute(
+            "aria-hidden",
+            index !== currentPage
+        );
+
+    });
+
+}
+
+
+/* =====================================
+   NEXT AND PREVIOUS BUTTONS
+===================================== */
+
+nextBtn.addEventListener("click", () => {
+
+    showPage(currentPage + 1);
+
+});
+
+
+prevBtn.addEventListener("click", () => {
+
+    showPage(currentPage - 1);
+
+});
+
+
+/* =====================================
+   CLICKABLE PAGE INDICATORS
+===================================== */
+
+indicators.forEach((indicator) => {
+
+    indicator.addEventListener("click", () => {
+
+        const index = Number(
+            indicator.dataset.page
+        );
+
+        showPage(index);
+
+    });
+
+});
+
+
+/* =====================================
+   MOBILE SWIPE NAVIGATION
+===================================== */
+
+let touchStartX = 0;
+
+let touchEndX = 0;
+
+slider.addEventListener("touchstart", (event) => {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+
+slider.addEventListener("touchend", (event) => {
+
+    touchEndX = event.changedTouches[0].screenX;
+
+    const distance = touchStartX - touchEndX;
+
+    if (Math.abs(distance) > 60) {
+
+        if (distance > 0) {
+
+            // Swipe left: next page
+
+            showPage(currentPage + 1);
+
+        } else {
+
+            // Swipe right: previous page
+
+            showPage(currentPage - 1);
+
+        }
+
+    }
+
+}, { passive: true });
+
+
+/* =====================================
+   KEYBOARD NAVIGATION
+===================================== */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+
+        showPage(currentPage + 1);
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        showPage(currentPage - 1);
+
+    }
+
+});
+
+
+/* =====================================
+   INITIALIZE PORTFOLIO
+===================================== */
+
+showPage(0);
+
+</script>
+
+</body>
+</html>
